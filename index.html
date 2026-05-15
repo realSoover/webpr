@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>toMore — Горячие туры</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header id="hot-tours" class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="assets/video.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-inner">
+    <div class="header">
+      <div class="logo">toMore</div>
+
+      <nav class="nav" id="nav">
+        <ul class="menu">
+          <li><a href="#hot-tours">ГОРЯЧИЕ ТУРЫ</a></li>
+          <li><a href="#about">О НАС</a></li>
+
+          <li class="has-submenu">
+            <a href="#directions">НАПРАВЛЕНИЯ</a>
+            <ul class="submenu">
+              <li><a href="#russia-card">Россия и СНГ</a></li>
+              <li><a href="#europe-card">Европа</a></li>
+              <li><a href="#asia-card">Азия</a></li>
+              <li><a href="#america-card">Америка</a></li>
+              <li><a href="#africa-card">Африка</a></li>
+              <li><a href="#oceania-card">Океания</a></li>
+            </ul>
+          </li>
+
+          <li class="has-submenu">
+            <a href="#services">ПРОФ. УСЛУГИ</a>
+            <ul class="submenu">
+              <li><a href="#" onclick="showSlide(0); return false;">Визовый центр</a></li>
+              <li><a href="#" onclick="showSlide(1); return false;">Экскурсии</a></li>
+              <li><a href="#" onclick="showSlide(2); return false;">Персональные гиды</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#support">ПОДДЕРЖКА</a></li>
+          <li id="adminPanelLink" style="display: none;"><a href="admin.html">АДМИН ПАНЕЛЬ</a></li>
+        </ul>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <!-- Кнопка авторизации -->
+        <div id="authBtn" class="auth-icon" onclick="showAuthModal()">
+          <i class="fas fa-user-circle"></i>
+          <span>Войти</span>
+        </div>
+        
+        <!-- Информация о пользователе -->
+        <div id="userInfo" class="user-info" style="display: none;">
+          <i class="fas fa-user-circle"></i>
+          <span id="userNameSpan"></span>
+          <button onclick="handleLogout()" class="logout-btn">Выйти</button>
+        </div>
+
+        <button class="burger" id="burger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-text" id="heroText">
+      <h1>Горячие туры от toMore<br>в любую точку земного шара!</h1>
+
+      <div class="hero-buttons">
+        <a href="#directions" class="btn">Направления</a>
+        <a href="#services" class="btn outline">Проф. услуги</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Модальное окно авторизации -->
+<div id="authModal" class="auth-modal">
+  <div class="auth-modal-content">
+    <button class="auth-close" onclick="closeAuthModal()">&times;</button>
+    
+    <div class="auth-tabs">
+      <button id="loginTab" class="auth-tab active" onclick="switchToLogin()">Вход</button>
+      <button id="registerTab" class="auth-tab" onclick="switchToRegister()">Регистрация</button>
+    </div>
+    
+    <div id="authError" class="auth-error" style="display: none;"></div>
+    
+    <!-- Форма входа -->
+    <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+      <div class="auth-input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="loginUsername" placeholder="Имя пользователя или Email" required>
+      </div>
+      <div class="auth-input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="loginPassword" placeholder="Пароль" required>
+      </div>
+      <button type="submit" class="auth-submit">Войти</button>
+    </form>
+    
+    <!-- Форма регистрации -->
+    <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+      <div class="auth-input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="registerUsername" placeholder="Имя пользователя" required>
+      </div>
+      <div class="auth-input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="registerEmail" placeholder="Email" required>
+      </div>
+      <div class="auth-input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="registerPassword" placeholder="Пароль (мин. 4 символа)" required>
+      </div>
+      <div class="auth-input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="registerConfirmPassword" placeholder="Подтвердите пароль" required>
+      </div>
+      <button type="submit" class="auth-submit">Зарегистрироваться</button>
+    </form>
+    
+    <div class="auth-note">
+      <p>Тестовый администратор: <strong>admin</strong> / <strong>admin123</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== О НАС ===== -->
+<section id="about" class="about">
+  <h2 class="about-title">О НАС</h2>
+
+  <div class="about-content">
+    <div class="about-image">
+      <img src="assets/image.jpg" alt="toMore">
+    </div>
+
+    <div class="about-text">
+      <p>
+        Мы, компания <strong>toMore</strong>, более 10 лет являемся самым выгодным туроператором в России
+        более чем с 100 направлениями по всему миру.
+      </p>
+      <p>
+        Мы подбираем путешествия под любые цели — от семейного отдыха до эксклюзивных авторских туров,
+        гарантируя комфорт, надёжность и лучшие цены.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== НАПРАВЛЕНИЯ ===== -->
+<section id="directions" class="directions">
+  <h2 class="directions-title">НАПРАВЛЕНИЯ</h2>
+  
+  <div class="directions-grid">
+    <a id="russia-card" href="#footer" class="direction-card">
+      <h3>Россия и СНГ</h3>
+      <ul>
+        <li>Сочи</li>
+        <li>Крым</li>
+        <li>Казань</li>
+        <li>Санкт-Петербург</li>
+        <li>Алматы и др.</li>
+      </ul>
+    </a>
+    
+    <a id="europe-card" href="#footer" class="direction-card">
+      <h3>Европа</h3>
+      <ul>
+        <li>Испания</li>
+        <li>Италия</li>
+        <li>Франция</li>
+        <li>Греция</li>
+        <li>Германия и др.</li>
+      </ul>
+    </a>
+    
+    <a id="asia-card" href="#footer" class="direction-card">
+      <h3>Азия</h3>
+      <ul>
+        <li>Тайланд</li>
+        <li>Вьетнам</li>
+        <li>Япония</li>
+        <li>ОАЭ</li>
+        <li>Китай и др.</li>
+      </ul>
+    </a>
+    
+    <a id="america-card" href="#footer" class="direction-card">
+      <h3>Америка</h3>
+      <ul>
+        <li>США</li>
+        <li>Канада</li>
+        <li>Мексика</li>
+        <li>Бразилия</li>
+        <li>Аргентина и др.</li>
+      </ul>
+    </a>
+    
+    <a id="africa-card" href="#footer" class="direction-card">
+      <h3>Африка</h3>
+      <ul>
+        <li>Египет</li>
+        <li>Тунис</li>
+        <li>Марокко</li>
+        <li>Танзания</li>
+        <li>ЮАР и др.</li>
+      </ul>
+    </a>
+    
+    <a id="oceania-card" href="#footer" class="direction-card">
+      <h3>Океания</h3>
+      <ul>
+        <li>Австралия</li>
+        <li>Новая Зеландия</li>
+        <li>Остров Пасхи</li>
+        <li>Фиджи</li>
+        <li>и др.</li>
+      </ul>
+    </a>
+  </div>
+</section>
+
+<!-- ===== ПРОФ. УСЛУГИ (СЛАЙДЕР) ===== -->
+<section id="services" class="services">
+  <div class="services-bg"></div>
+  <div class="services-overlay"></div>
+  
+  <div class="services-inner">
+    <h2 class="services-title">ПРОФЕССИОНАЛЬНЫЕ УСЛУГИ</h2>
+    
+    <div class="services-slider">
+      <div class="slider-container" id="sliderContainer">
+        <div id="visa-card" class="service-card active">
+          <h3>Визовый центр</h3>
+          <p>
+            Полное сопровождение визового процесса: от консультации по документам 
+            до подачи в консульство. Помощь в получении шенгенских, американских, 
+            британских и других виз с максимальным процентом одобрения. 
+            Наши специалисты знают все нюансы визового законодательства разных стран.
+          </p>
+          <a href="#footer" class="service-btn">Приобрести</a>
+        </div>
+        
+        <div id="excursions-card" class="service-card">
+          <h3>Экскурсии</h3>
+          <p>
+            Авторские экскурсии от местных гидов по самым интересным местам. 
+            Индивидуальные и групповые программы, тематические маршруты, 
+            доступ на закрытые объекты. Погружение в культуру и историю страны. 
+            Мы предлагаем уникальные маршруты, которых нет в стандартных путеводителях.
+          </p>
+          <a href="#footer" class="service-btn">Приобрести</a>
+        </div>
+        
+        <div id="guides-card" class="service-card">
+          <h3>Персональные гиды</h3>
+          <p>
+            Личный гид-сопровождающий, который говорит на вашем языке. 
+            Помощь в трансфере, бронировании ресторанов, организации досуга. 
+            Индивидуальные маршруты, адаптированные под ваши интересы и темп. 
+            Ваш гид будет с вами на протяжении всего путешествия.
+          </p>
+          <a href="#footer" class="service-btn">Приобрести</a>
+        </div>
+      </div>
+      
+      <div class="slider-nav">
+        <button class="slider-btn prev-btn">‹</button>
+        <div class="slider-dots">
+          <div class="slider-dot active" data-slide="0"></div>
+          <div class="slider-dot" data-slide="1"></div>
+          <div class="slider-dot" data-slide="2"></div>
+        </div>
+        <button class="slider-btn next-btn">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПОДДЕРЖКА ===== -->
+<section id="support" class="support">
+  <h2 class="support-title">ПОДДЕРЖКА</h2>
+  <p class="support-subtitle">
+    Мы заботимся о наших клиентах на каждом этапе путешествия. 
+    Наша служба поддержки работает круглосуточно, чтобы ваш отдых был комфортным и безопасным.
+  </p>
+  
+  <div class="support-grid">
+    <div class="support-card">
+      <h3>1ч<span>максимум на обработку вашей заявки</span></h3>
+      <p>
+        Мы гарантируем обработку любой заявки в течение 1 часа. 
+        Наши менеджеры оперативно свяжутся с вами для уточнения деталей и подтверждения бронирования.
+      </p>
+    </div>
+    
+    <div class="support-card">
+      <h3>24ч<span>в сутки готовы ответить на ваши вопросы</span></h3>
+      <p>
+        Круглосуточная поддержка по телефону, мессенджерам и email. 
+        Решаем любые вопросы, возникающие во время путешествия, независимо от часового пояса.
+      </p>
+    </div>
+    
+    <div class="support-card">
+      <h3>3 мес<span>после вашей поездки будем предоставлять специализированную помощь</span></h3>
+      <p>
+        Даже после завершения путешествия мы продолжаем заботиться о вас. 
+        Помогаем с оформлением налогового вычета, решаем вопросы с отелями и авиакомпаниями.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer id="footer" class="footer">
+  <div class="footer-content">
+    <div class="feedback-form">
+      <h3 class="form-title">Обратная связь</h3>
+      
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label class="form-label">Имя *</label>
+          <input type="text" class="form-input" id="userName" required placeholder="Ваше имя">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Электронная почта *</label>
+          <input type="email" class="form-input" id="userEmail" required placeholder="email@example.com">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Опишите ваши желания</label>
+          <textarea class="form-textarea" id="userMessage" placeholder="Расскажите о ваших планах, пожеланиях и предпочтениях..."></textarea>
+        </div>
+        
+        <div class="form-group form-services">
+          <label class="services-label">Выберите интересующую вас проф. услугу (если есть)</label>
+          <div class="services-buttons">
+            <div class="service-tag" data-service="visa">Визовый центр</div>
+            <div class="service-tag" data-service="excursions">Экскурсии</div>
+            <div class="service-tag" data-service="guides">Персональные гиды</div>
+          </div>
+          <input type="hidden" id="selectedService" value="">
+        </div>
+        
+        <button type="submit" class="submit-btn" id="submitBtn">Отправить заявку</button>
+        
+        <div class="success-message" id="successMessage">
+          <div class="success-icon">✓</div>
+          <div class="success-text">
+            <strong>Заявка успешно отправлена!</strong><br>
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <div class="footer-info">
+      <div class="footer-logo">toMore</div>
+      <p class="footer-text">
+        Путешествуйте с нами — открывайте мир заново!<br>
+        Мы поможем сделать ваше путешествие незабываемым.
+      </p>
+    </div>
+  </div>
+  
+  <div class="footer-copyright">
+    © 2026 toMore. 
+  </div>
+</footer>
+
+<section id="russia"></section>
+<section id="europe"></section>
+<section id="asia"></section>
+<section id="america"></section>
+<section id="africa"></section>
+<section id="oceania"></section>
+<section id="visa"></section>
+<section id="excursions"></section>
+<section id="guides"></section>
+<section id="partners"></section>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
